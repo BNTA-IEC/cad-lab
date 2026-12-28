@@ -1,5 +1,40 @@
 # LineLab release history / 版本记录
 
+## [v3.0.0](https://github.com/BNTA-IEC/linelab/releases/tag/v3.0.0) · 2026-12-28
+
+[Compare with v1](https://github.com/BNTA-IEC/linelab/compare/v1.0.0...v3.0.0) · [Original import / 原始提交](https://github.com/BNTA-IEC/linelab/commit/04b340e9e96b683138266b587daca4f2d2bac34a)
+
+The group’s third Kimi export adds rectangles, ellipses, cubic Bézier curves and polylines. You can Shift-select objects, copy and paste, snap to points, pan the canvas and change page dimensions. Choose millimetres, centimetres, inches or pixels for display. New export checks flag some duplicate paths, invalid shapes and objects outside the page.
+
+第三版新增矩形、椭圆、三次贝塞尔曲线和折线工具。按住 Shift 可多选对象，还可复制粘贴、吸附到已有点、平移画布和修改页面尺寸。显示单位可选毫米、厘米、英寸或像素。导出前可检查部分重复路径、无效图形和超出页面的对象。
+
+### Known issues / 已知问题
+
+- **Select one object before editing X or Y.** In the sample keyring, selecting the hole and sun together and editing X made both circles identical. Undo restored the original circles.
+  **修改 X 或 Y 前请只选中一个对象。** 在钥匙扣示例中，同时选中圆孔和太阳再修改 X，两个圆会完全重合。撤销可恢复原状。
+- **Check dimensions after rotation.** Rotating a rectangle or ellipse by 15° changed its dimensions while its axes stayed aligned with the page.
+  **旋转后请核对尺寸。** 测试中，矩形或椭圆旋转 15° 后尺寸发生变化，方向仍与页面对齐。
+- **Check circle edges manually.** Validation missed a circle crossing the page boundary. An incomplete circle with only one defining point caused a validation error that interrupted the check.
+  **请手动检查圆周。** 测试中，检查工具漏报了一个越界的圆。只有一个定义点的圆会导致检查中断。
+
+### Verification / 验证结果
+
+| Check / 检查 | Result / 结果 |
+| --- | --- |
+| Original ZIP / 源文件 | `2d CAD v3.zip` · 92 of 92 files matched / 全部一致 |
+| Production build / 生产构建 | Passed / 通过 · Node 24.19.0, npm 11.17.0 |
+| Vitest | 11 of 11 passed / 11 项全部通过 |
+| Playwright | 2 of 2 passed in Chrome against the production build, covering drawing, SVG download and a 375 × 812 viewport / Chrome 生产构建测试共 2 项，均通过 |
+| ESLint / 代码检查 | 9 errors, 2 warnings / 9 个错误，2 个警告 |
+
+The GitHub tag follows the export filename. The original package metadata still reads `1.0.0`. The v2 ZIP was identical to v1. The browser tests used a simulated mobile viewport. Physical devices and cutting equipment were not tested.
+
+GitHub 标签沿用导出文件的版本号。原始软件包版本号仍为 `1.0.0`。v2 压缩包与 v1 相同。移动端测试使用模拟视口，尚未在移动设备或切割设备上验证。
+
+**Original ZIP SHA-256**
+
+`8c165b47dbdcc1ccc2bf4c805192f28b335611d2c5be29e2e9d1a79f8effb05e`
+
 ## [v1.0.0](https://github.com/BNTA-IEC/linelab/releases/tag/v1.0.0) · 2026-12-28
 
 First Kimi export for the BNTA IEC Vibe Coding Group. The [source import](https://github.com/BNTA-IEC/linelab/commit/356eb9f5fab193e487dc1f4ee70cc6bddf60544b) preserves all 83 files under `app/`.
