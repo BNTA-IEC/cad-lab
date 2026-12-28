@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Keep the bytes of each Kimi export intact on every platform.
+/app/** -text
+*.png binary
