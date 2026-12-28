@@ -1,35 +1,74 @@
 # LineLab
 
-A free, open-source, browser-based 2D vector drawing studio for K12 digital fabrication. It supports desktop and touch devices without accounts, tracking, ads, or a backend.
+A free, open-source, browser-based 2D vector drawing studio for K12 digital fabrication. Every drawing element is structured geometry—not pixels. LineLab supports desktop, tablet, and mobile browsers without accounts, tracking, ads, or a backend.
 
-## Run locally
+## Installation and development
 
 ```sh
 npm install
 npm run dev
 ```
 
-Create a production build with `npm run build`. The static site is generated in `dist/` and can be hosted by any static web server.
+The Vite development server listens on port 3000. Create a production build with:
+
+```sh
+npm run build
+```
+
+The static site is generated in `dist/` and can be hosted by a static web server.
 
 ## Student workflow
 
-- Draw ruler-snapped lines, freehand vector curves, compass circles, and angle measurements.
-- Select objects to move them, drag their handles, or edit coordinates numerically.
-- Use undo/redo, object erasing, grid snapping, layers, fills, vector textures, and painting-media effects.
-- Switch between Primary, Middle, and High complexity modes.
-- Export SVG and DXF in millimetres, coordinate CSV with segment length/direction, and OpenSCAD for closed Cut-layer shapes.
-- Save and reopen editable `.linelab.json` project files.
+- Draw ruler lines, freehand curves, rectangles, circles, ellipses, four-point cubic Bézier curves, polylines, and angle measurements. Choose **Finish polyline** or press Enter to complete a polyline.
+- Select one object, or Shift-select several. Move objects, edit handles and coordinates, rotate, scale, group, copy/paste, and undo/redo.
+- Use grid, angle, and object snapping; pan and zoom with the canvas tools or mouse wheel.
+- Configure document dimensions and display millimetres, centimetres, inches, or pixels.
+- Manage ordered, named, hidden, and locked layers. Primary, Middle, and High modes adjust interface complexity.
+- Validate geometry before exporting. Warnings identify possible duplicates and out-of-bounds objects; malformed geometry blocks export.
+- Export SVG, DXF, coordinate CSV, and OpenSCAD, or save an editable `.linelab.json` project.
 
-OpenSCAD treats Cut-layer circles inside closed Cut-layer paths as holes. Open 2D lines are not printable solids. A teacher or trained technician must check all fabrication materials and machine settings.
+## Architecture
+
+The UI sends document changes through a centralized project transaction path. Geometry and document logic do not import React.
+
+```text
+src/
+  components/DrawingCanvas.tsx  SVG renderer and pointer interactions
+  lib/geometry.ts              Points, paths, snapping, hit tests, transforms
+  lib/commands.ts              Document transactions and undo/redo history
+  lib/units.ts                 Physical-unit conversion
+  lib/exporters.ts             SVG/DXF/CSV/OpenSCAD serializers
+  lib/validation.ts            Pre-export geometry validation
+  types.ts                     Framework-independent document data model
+  App.tsx                      Toolbars, properties, layers, dialogs
+```
+
+World coordinates use four units per millimetre and remain independent of screen resolution. SVG rendering is replaceable without rewriting the geometry model. SVG export is independent of the current zoom and pan.
+
+### Export formats
+
+- **SVG:** structured paths, rectangles, circles, ellipses, fills, and vector textures. Physical width/height use the selected display unit; the viewBox preserves world geometry.
+- **DXF:** LINE and CIRCLE entities in millimetres. Rectangles, ellipses, and Bézier curves are decomposed into line segments.
+- **CSV:** per-segment X/Y, delta, length, and direction in millimetres.
+- **OpenSCAD:** closed Cut-layer paths and circles extruded to 3 mm. Circles inside closed paths become holes. Open lines are not printable solids.
+- **JSON:** complete editable document, layers, geometry, units, and settings.
+
+Exports have not been certified for every fabrication machine. A teacher or trained technician must check scale, duplicate paths, materials, and machine settings.
+
+## Automated tests
+
+```sh
+npm test
+npm run test:watch
+npm run test:integration
+```
+
+Vitest covers coordinate and unit conversions, snapping, translation, rotation, scaling, bounds, command transactions, undo/redo, layer consistency, SVG serialization, physical dimensions, hidden objects, and geometry validation. Browser integration checks cover drawing, selection, export dialogs, persistence, and responsive layouts.
 
 ## Persistence and offline use
 
 Projects autosave to this browser's `localStorage`; they do not sync across devices. Clearing browser data deletes local work, so students should export project backups. The included PWA manifest and service worker support installation and offline use after the first load.
 
-## Stack
+## Stack and licence
 
-React, TypeScript, Vite, SVG, Lucide icons, and Cal Sans. No drawing data leaves the browser.
-
-## Licence
-
-MIT. See `LICENSE`.
+React, TypeScript, Vite, SVG, Lucide icons, Cal Sans, and Vitest. No drawing data leaves the browser. MIT licensed; see `LICENSE`.
