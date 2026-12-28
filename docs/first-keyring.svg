@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="200mm" height="125mm" viewBox="0 0 800 500">
+<title>My first keyring</title>
+<desc>Vector coordinates in a 200 by 125 millimetre workspace. 4 units equal 1 mm.</desc>
+<defs></defs>
+<path data-layer="Cut paths" d="M 280 170 Q 294 146 310 141 Q 326 136 400 136 Q 474 136 490 141 Q 506 146 513 158 Q 520 170 520 252 Q 520 334 513 344 Q 506 354 490 359 Q 474 364 400 364 Q 326 364 310 359 Q 294 354 287 344 L 280 334 Z" fill="none" stroke="#d9533f" stroke-width="1" opacity="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<circle data-layer="Cut paths" cx="326" cy="188" r="14" fill="none" stroke="#d9533f" stroke-width="1" opacity="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path data-layer="Engrave" d="M 338 308 Q 378 254 393.5 268 Q 409 282 423.5 259 Q 438 236 459 272 L 480 308" fill="none" stroke="#318095" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<circle data-layer="Engrave" cx="370" cy="210" r="12" fill="none" stroke="#318095" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>
