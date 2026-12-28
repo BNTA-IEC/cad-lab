@@ -7,7 +7,13 @@ LineLab is a free, open-source drawing tool designed with students at BNTA. Draw
 
 LineLab 是北京市新英才学校师生共同设计的免费开源绘图工具。在浏览器中，用直尺画线、用圆规画圆、用量角器测量角度，再将图形导出为以毫米为单位的矢量路径。
 
-[Download v1 / 下载首版](https://github.com/BNTA-IEC/linelab/releases/tag/v1.0.0) · [Drawing guide / 绘图说明](app/README.md) · [Releases / 版本记录](CHANGELOG.md) · [Contribute / 参与开发](CONTRIBUTING.md)
+[Download v3 / 下载第三版](https://github.com/BNTA-IEC/linelab/releases/tag/v3.0.0) · [Drawing guide / 绘图说明](app/README.md) · [Release notes / 版本记录](CHANGELOG.md) · [Contribute / 参与开发](CONTRIBUTING.md)
+
+**New in v3 / 第三版新增功能** · Draw rectangles, ellipses, Bézier curves and polylines. Set the page size, change units and check the drawing before export. 新增矩形、椭圆、贝塞尔曲线和折线工具，支持设置页面尺寸、切换单位和导出前检查。
+
+> **Before editing coordinates** · Select just one object. Editing X or Y with several objects selected can give them all the same shape and position. Use Undo immediately if this happens. [Other known issues](CHANGELOG.md)
+>
+> **修改坐标前请只选中一个对象。** 同时选中多个对象再修改 X 或 Y，可能会使它们的形状和位置变得完全相同。如果发生这种情况，请立即撤销。[其他已知问题](CHANGELOG.md)
 
 ## How students shaped LineLab / 从学生的手绘经验出发
 
@@ -33,7 +39,7 @@ Select the hole and check its radius. The sample uses **3.5 mm**. Export an SVG 
 
 <br clear="right">
 
-**Prototype status / 原型状态** · We checked the exported file contents. Compatibility with specific cutters still needs testing. 我们已检查导出文件的内容，具体机型的兼容性仍需验证。
+**Prototype status / 原型状态** · Check dimensions after rotating rectangles or ellipses. Inspect the edges of circles even when validation passes. Compatibility with specific cutters still needs testing. 旋转矩形或椭圆后请核对尺寸。即使检查通过，也要确认圆周没有超出页面。具体机型的兼容性仍需验证。
 
 ## Help test the next version / 一起测试下一版
 

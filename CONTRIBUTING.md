@@ -8,12 +8,16 @@
    在新分支中用核对过的导出内容替换 `app/`，排查学生信息、密钥和误删文件。安装依赖，检查构建和代码，记录变更与测试结果。审核后合并到 `main`，为该提交打标签并发布版本说明。
 
 ```sh
-python tools/compare_export.py "path/to/2d CAD v2.zip" v1.0.0
+python tools/compare_export.py "path/to/next-export.zip" v3.0.0
 ```
 
 The comparison uses Python 3 and Git. Omit the tag to compare with the current commit. Exit codes are `0` for identical, `1` for changes and `2` for a comparison error. The command only reads the ZIP and Git history.
 
 比较工具需要 Python 3 和 Git。省略标签时与当前提交比较。返回码 `0` 表示一致，`1` 表示有变更，`2` 表示比较失败。该命令仅读取 ZIP 和 Git 历史。
+
+Starting with v3, run `npm test` and `npm run test:integration` inside `app/` as well. Set `CHROMIUM_PATH` to the installed Chrome or Chromium executable if it is outside `/usr/bin/chromium`. Leave port 3000 free for the local test server.
+
+从 v3 开始，还应在 `app/` 中运行 `npm test` 和 `npm run test:integration`。如果 Chrome 或 Chromium 不在 `/usr/bin/chromium`，请将 `CHROMIUM_PATH` 设为浏览器可执行文件的路径。请为本地测试服务器预留 3000 端口。
 
 To recover a previous version without disturbing your work, use `git worktree add --detach ../linelab-v1 v1.0.0` in a clone. Each release also has a downloadable source archive.
 
