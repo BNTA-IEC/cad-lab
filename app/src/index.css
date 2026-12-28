@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 38 38% 97%;
+    --foreground: 195 20% 12%;
+    --border: 35 15% 85%;
+    --input: 35 15% 85%;
+    --ring: 12 66% 55%;
+    --radius: 0.75rem;
+  }
+  * { border-color: hsl(var(--border)); }
+  html, body, #root { margin: 0; min-width: 0; min-height: 100%; }
+  body {
+    margin: 0;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Cal Sans', 'Trebuchet MS', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow: hidden;
+    overscroll-behavior: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: #d9533f; color: #fffdf9; }
+}
