@@ -10,7 +10,7 @@ export default defineConfig({
     inspectAttr(), react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['pwa-192.png', 'pwa-512.png'],
+      includeAssets: ['bnta-tree.png', 'pwa-192.png', 'pwa-512.png'],
       manifest: {
         name: 'LineLab — K12 Vector Studio',
         short_name: 'LineLab',

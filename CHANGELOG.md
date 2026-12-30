@@ -1,5 +1,15 @@
 # LineLab release history / 版本记录
 
+## v3.0.1 · BNTA IEC edition / 交叉学科中心版
+
+The BNTA tree appears in the upper-left corner of the drawing workspace and in the browser tab. The image ships with the app and is cached with the interface. The same relative paths work on GitHub Pages and in copies hosted under a different name. The [original v3.0.0 Kimi export](https://github.com/BNTA-IEC/linelab/releases/tag/v3.0.0) remains available.
+
+绘图工作区左上角和浏览器标签页均显示校徽。图片随应用一起发布并缓存，在 GitHub Pages 或更名后的副本中均使用相对路径。原始第三版 Kimi 导出文件仍可下载。
+
+The production build, 11 unit tests and five Chrome checks passed locally. The browser checks include the logo at widths of 375, 768 and 1440 pixels, drawing and SVG export. The v3 drawing limitations below remain. ESLint reports the same nine errors and two warnings.
+
+本地生产构建、11 项单元测试和 5 项 Chrome 浏览器测试通过。浏览器测试覆盖三种屏幕宽度下的校徽显示、绘图及 SVG 导出。下方列出的第三版绘图问题仍然存在，ESLint 仍报告 9 个错误和 2 个警告。
+
 ## [v3.0.0](https://github.com/BNTA-IEC/linelab/releases/tag/v3.0.0) · 2026-12-28
 
 [Compare with v1](https://github.com/BNTA-IEC/linelab/compare/v1.0.0...v3.0.0) · [Original import / 原始提交](https://github.com/BNTA-IEC/linelab/commit/04b340e9e96b683138266b587daca4f2d2bac34a)

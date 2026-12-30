@@ -111,7 +111,11 @@ export default function App() {
 
   return <div className="app-shell">
     <header className="topbar">
-      <div className="brand"><span className="brand-mark"><Compass size={23}/></span><span className="brand-name">LineLab</span><span className="brand-tagline">Draw. Measure. Make.</span></div>
+      <div className="brand">
+        <img className="brand-mark" src={import.meta.env.BASE_URL + 'bnta-tree.png'} width="38" height="38" alt="BNTA" />
+        <span className="brand-name">LineLab</span>
+        <span className="brand-tagline">Draw. Measure. Make.</span>
+      </div>
       <div className="project-title-wrap"><input className="project-title" aria-label="Project name" value={project.name} onChange={e => setProject(p => ({...p, name:e.target.value}))}/><span className={`save-state ${saved?'is-saved':''}`}>{saved?<Check size={12}/>:<span className="saving-dot"/>}{saved?'Saved on this device':'Saving…'}</span></div>
       <div className="header-actions">
         <button className="icon-button desktop-action" onClick={undo} disabled={!past.length} aria-label="Undo"><Undo2 size={19}/></button><button className="icon-button desktop-action" onClick={redo} disabled={!future.length} aria-label="Redo"><Redo2 size={19}/></button><span className="action-divider desktop-action"/>
