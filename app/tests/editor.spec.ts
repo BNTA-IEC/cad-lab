@@ -1,5 +1,22 @@
 import { test, expect } from '@playwright/test'
 
+for (const width of [375, 768, 1440]) {
+  test('loads the bundled BNTA tree in the top left at ' + width + 'px', async ({ page }) => {
+    await page.setViewportSize({width, height: 812})
+    await page.goto('/')
+    const tree = page.getByRole('img', { name: 'BNTA', exact: true })
+    await expect(tree).toBeVisible()
+    await expect(tree).toHaveJSProperty('naturalWidth', 225)
+    expect(await tree.evaluate((node: HTMLImageElement) => node.currentSrc)).toBe(new URL('bnta-tree.png', page.url()).href)
+    const bounds = await tree.boundingBox()
+    if (!bounds) throw new Error('BNTA tree missing')
+    expect(bounds.x).toBeLessThan(24)
+    expect(bounds.y).toBeLessThan(24)
+    expect(bounds.width).toBeGreaterThanOrEqual(30)
+    await expect(page.getByRole('button', {name: 'Export', exact: true})).toBeInViewport()
+  })
+}
+
 test('draws structured geometry and opens validated SVG export', async ({ page }) => {
   await page.goto('/')
   const canvas = page.locator('#drawing-canvas')

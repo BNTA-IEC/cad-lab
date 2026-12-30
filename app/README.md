@@ -1,4 +1,4 @@
-# LineLab
+# <img src="public/bnta-tree.png" alt="BNTA" width="40"> LineLab
 
 A free, open-source, browser-based 2D vector drawing studio for K12 digital fabrication. Every drawing element is structured geometry—not pixels. LineLab supports desktop, tablet, and mobile browsers without accounts, tracking, ads, or a backend.
 

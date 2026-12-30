@@ -13,6 +13,10 @@ python tools/compare_export.py "path/to/next-export.zip" v3.0.0
 
 The comparison uses Python 3 and Git. Omit the tag to compare with the current commit. Exit codes are `0` for identical, `1` for changes and `2` for a comparison error. The command only reads the ZIP and Git history.
 
+Compare a student export with its original export tag, such as `v3.0.0`. The IEC edition adds the school logo and browser checks. After importing a new export, retain those changes and verify that the logo loads in both the preview and the packaged site.
+
+请用对应的原始导出标签（如 `v3.0.0`）比对学生导出文件。中心版另含校徽和浏览器测试。导入新版本后，请保留这些更改，并检查预览和发布版本中的校徽。
+
 比较工具需要 Python 3 和 Git。省略标签时与当前提交比较。返回码 `0` 表示一致，`1` 表示有变更，`2` 表示比较失败。该命令仅读取 ZIP 和 Git 历史。
 
 Starting with v3, run `npm test` and `npm run test:integration` inside `app/` as well. Set `CHROMIUM_PATH` to the installed Chrome or Chromium executable if it is outside `/usr/bin/chromium`. Leave port 3000 free for the local test server.

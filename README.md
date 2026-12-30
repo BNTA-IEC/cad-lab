@@ -1,4 +1,4 @@
-# LineLab · 2D CAD for schools / 校园二维设计工具
+# <img src="app/public/bnta-tree.png" alt="BNTA" width="44"> LineLab · 2D CAD for schools / 校园二维设计工具
 
 **BNTA IEC Vibe Coding Group · Project 01** <br>
 北京市新英才学校交叉学科中心 · Vibe Coding 小组首个项目
@@ -7,7 +7,7 @@ LineLab is a free, open-source drawing tool designed with students at BNTA. Draw
 
 LineLab 是北京市新英才学校师生共同设计的免费开源绘图工具。在浏览器中，用直尺画线、用圆规画圆、用量角器测量角度，再将图形导出为以毫米为单位的矢量路径。
 
-[Download v3 / 下载第三版](https://github.com/BNTA-IEC/linelab/releases/tag/v3.0.0) · [Drawing guide / 绘图说明](app/README.md) · [Release notes / 版本记录](CHANGELOG.md) · [Contribute / 参与开发](CONTRIBUTING.md)
+[Open LineLab / 开始绘图](https://bnta-iec.github.io/linelab/) · [Download the IEC edition / 下载中心版](https://github.com/BNTA-IEC/linelab/releases/latest) · [Drawing guide / 绘图说明](app/README.md) · [Release notes / 版本记录](CHANGELOG.md) · [Contribute / 参与开发](CONTRIBUTING.md)
 
 **New in v3 / 第三版新增功能** · Draw rectangles, ellipses, Bézier curves and polylines. Set the page size, change units and check the drawing before export. 新增矩形、椭圆、贝塞尔曲线和折线工具，支持设置页面尺寸、切换单位和导出前检查。
 
@@ -51,9 +51,9 @@ Students describe a drawing task and who it is for. We turn those ideas into pro
 
 ## Run locally / 本地运行
 
-Install Node.js 24 and npm. From the repository root or the unzipped Kimi export, run the following commands and open the local address printed by Vite.
+Install Node.js 24 and npm. From the repository root or the unzipped IEC source, run the following commands and open the local address printed by Vite.
 
-安装 Node.js 24 和 npm 后，在仓库根目录或 Kimi 压缩包解压后的目录中运行以下命令，打开终端显示的本地网址。
+安装 Node.js 24 和 npm 后，在仓库根目录或中心版源码解压后的目录中运行以下命令，打开终端显示的本地网址。
 
 ```sh
 cd app
@@ -64,6 +64,12 @@ npm run dev
 The app saves drawings in the current browser. Export a `.linelab.json` file before moving to a different computer. Keep student drawings out of this repository.
 
 作品保存在当前浏览器中。换电脑前请导出 `.linelab.json` 文件。请勿将学生作品提交到此仓库。
+
+## Hosting a copy / 部署副本
+
+Keep `app/public/bnta-tree.png` with the app. A production build includes the logo in `app/dist/` and caches it for repeat visits. The Pages workflow builds from `main`. For a fork, enable GitHub Actions and select GitHub Actions as the Pages source, then run **Publish LineLab**. You can also serve the contents of `app/dist/` on another static host.
+
+请保留 `app/public/bnta-tree.png`。构建时校徽会复制到 `app/dist/` 并加入缓存。若使用派生仓库，请启用 GitHub Actions，将 Pages 发布源设为 GitHub Actions，再运行 **Publish LineLab**。也可将 `app/dist/` 中的内容部署到其他静态网站。
 
 ## Credit / 署名
 
