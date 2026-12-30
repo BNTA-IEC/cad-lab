@@ -1,6 +1,6 @@
-# <img src="public/bnta-tree.png" alt="BNTA" width="40"> LineLab
+# <img src="public/bnta-tree.png" alt="BNTA" width="40"> CAD Lab
 
-A free, open-source, browser-based 2D vector drawing studio for K12 digital fabrication. Every drawing element is structured geometry—not pixels. LineLab supports desktop, tablet, and mobile browsers without accounts, tracking, ads, or a backend.
+[Open CAD Lab](https://bnta-iec.github.io/cad-lab/) to draw and measure 2D vector designs for digital fabrication. The editor runs in a desktop, tablet or mobile browser and saves drawings on the device. No account is required.
 
 ## Installation and development
 
@@ -25,7 +25,7 @@ The static site is generated in `dist/` and can be hosted by a static web server
 - Configure document dimensions and display millimetres, centimetres, inches, or pixels.
 - Manage ordered, named, hidden, and locked layers. Primary, Middle, and High modes adjust interface complexity.
 - Validate geometry before exporting. Warnings identify possible duplicates and out-of-bounds objects; malformed geometry blocks export.
-- Export SVG, DXF, coordinate CSV, and OpenSCAD, or save an editable `.linelab.json` project.
+- Export SVG, DXF, coordinate CSV, and OpenSCAD, or save an editable `.cadlab.json` project. You can still open older `.linelab.json` files.
 
 ## Architecture
 

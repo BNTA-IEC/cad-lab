@@ -17,6 +17,41 @@ for (const width of [375, 768, 1440]) {
   })
 }
 
+test('CAD Lab recovers older drawings and keeps new edits separate', async ({ page }) => {
+  const drawing = {
+    name: 'Earlier drawing', grade: 'Middle', activeLayer: 'cut',
+    layers: [{ id: 'cut', name: 'Cut', color: '#000', visible: true, locked: false }],
+    shapes: [{
+      id: 'edge', kind: 'line', layerId: 'cut', points: [{x: 10, y: 20}, {x: 50, y: 20}],
+      color: '#000', width: 1, hardness: 100, opacity: 1, brush: 'pen',
+    }],
+  }
+  await page.addInitScript(project => {
+    localStorage.setItem('linelab-project-v1', JSON.stringify(project))
+  }, drawing)
+  await page.goto('/')
+  await expect(page.locator('.brand-name')).toHaveText('CAD Lab')
+  const name = page.getByRole('textbox', {name: 'Project name'})
+  await expect(name).toHaveValue(drawing.name)
+  await name.fill('Revised drawing')
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('cad-lab-project-v1')))
+    .toBe(JSON.stringify({...drawing, name: 'Revised drawing'}))
+  expect(await page.evaluate(() => localStorage.getItem('linelab-project-v1'))).toBe(JSON.stringify(drawing))
+  await page.reload()
+  await expect(name).toHaveValue('Revised drawing')
+
+  const file = page.locator('input[type="file"]')
+  await file.setInputFiles({
+    name: 'Earlier drawing.linelab.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(drawing)),
+  })
+  await expect(name).toHaveValue(drawing.name)
+  await page.getByRole('button', {name: 'Export', exact: true}).click()
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', {name: /Save editable project/}).click()
+  expect((await download).suggestedFilename()).toBe('Earlier drawing.cadlab.json')
+})
+
 test('draws structured geometry and opens validated SVG export', async ({ page }) => {
   await page.goto('/')
   const canvas = page.locator('#drawing-canvas')

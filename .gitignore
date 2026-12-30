@@ -13,6 +13,7 @@ blob-report/
 *.pem
 *.key
 *.zip
+*.cadlab.json
 *.linelab.json
 __pycache__/
 .DS_Store

@@ -13,9 +13,9 @@ python tools/compare_export.py "path/to/next-export.zip" v3.0.0
 
 The comparison uses Python 3 and Git. Omit the tag to compare with the current commit. Exit codes are `0` for identical, `1` for changes and `2` for a comparison error. The command only reads the ZIP and Git history.
 
-Compare a student export with its original export tag, such as `v3.0.0`. The IEC edition adds the school logo and browser checks. After importing a new export, retain those changes and verify that the logo loads in both the preview and the packaged site.
+Compare a student export with its original export tag, such as `v3.0.0`. Retain the CAD Lab name, BNTA tree, drawing migration, file compatibility and browser tests in the IEC edition. Check the preview and packaged site before releasing.
 
-请用对应的原始导出标签（如 `v3.0.0`）比对学生导出文件。中心版另含校徽和浏览器测试。导入新版本后，请保留这些更改，并检查预览和发布版本中的校徽。
+请用对应的原始导出标签（如 `v3.0.0`）比对学生导出文件。中心版需要保留 CAD Lab 名称、校徽、自动保存迁移、旧文件兼容性和浏览器测试。发布前请核对预览和打包版本。
 
 比较工具需要 Python 3 和 Git。省略标签时与当前提交比较。返回码 `0` 表示一致，`1` 表示有变更，`2` 表示比较失败。该命令仅读取 ZIP 和 Git 历史。
 
@@ -23,6 +23,6 @@ Starting with v3, run `npm test` and `npm run test:integration` inside `app/` as
 
 从 v3 开始，还应在 `app/` 中运行 `npm test` 和 `npm run test:integration`。如果 Chrome 或 Chromium 不在 `/usr/bin/chromium`，请将 `CHROMIUM_PATH` 设为浏览器可执行文件的路径。请为本地测试服务器预留 3000 端口。
 
-To recover a previous version without disturbing your work, use `git worktree add --detach ../linelab-v1 v1.0.0` in a clone. Each release also has a downloadable source archive.
+To recover a previous version without disturbing your work, use `git worktree add --detach ../cad-lab-v1 v1.0.0` in a clone. Each release also has a downloadable source archive.
 
 如需恢复旧版本，可在克隆的仓库中运行上述命令，将旧版本放入单独的文件夹。也可以在版本页面下载源码。

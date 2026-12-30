@@ -12,9 +12,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['bnta-tree.png', 'pwa-192.png', 'pwa-512.png'],
       manifest: {
-        name: 'LineLab — K12 Vector Studio',
-        short_name: 'LineLab',
-        description: 'Draw, measure, and make precise vector designs for digital fabrication.',
+        name: 'CAD Lab',
+        short_name: 'CAD Lab',
+        description: 'Draw and measure 2D designs for digital fabrication with CAD Lab.',
         theme_color: '#d9533f',
         background_color: '#f7f3ed',
         display: 'standalone',
@@ -27,7 +27,7 @@ export default defineConfig({
       workbox: {
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/^\/api\//],
-        runtimeCaching: [{ urlPattern: ({ request }) => request.mode === 'navigate', handler: 'NetworkFirst', options: { cacheName: 'linelab-pages' } }],
+        runtimeCaching: [{ urlPattern: ({ request }) => request.mode === 'navigate', handler: 'NetworkFirst', options: { cacheName: 'cad-lab-pages' } }],
       },
     }),
   ],
