@@ -1,8 +1,22 @@
-# LineLab release history / 版本记录
+# CAD Lab release history / 版本记录
 
-## v3.0.1 · BNTA IEC edition / 交叉学科中心版
+## [v3.0.2](https://github.com/BNTA-IEC/cad-lab/releases/tag/v3.0.2) · CAD Lab · 2026-12-30
 
-The BNTA tree appears in the upper-left corner of the drawing workspace and in the browser tab. The image ships with the app and is cached with the interface. The same relative paths work on GitHub Pages and in copies hosted under a different name. The [original v3.0.0 Kimi export](https://github.com/BNTA-IEC/linelab/releases/tag/v3.0.0) remains available.
+[Open CAD Lab](https://bnta-iec.github.io/cad-lab/) and bookmark the new address. The name now appears in the editor, browser tab, help and install prompt. This edition supports 2D drawing. The group plans to add 3D design later.
+
+请打开 [CAD Lab](https://bnta-iec.github.io/cad-lab/) 并收藏新网址。编辑器、浏览器标签页、帮助和安装提示均已更新名称。当前版本支持二维绘图，小组计划后续加入三维设计。
+
+Open CAD Lab in the same browser profile to recover the previous autosave. The app keeps the earlier copy and saves new edits separately. New project files end in `.cadlab.json`. You can open older `.linelab.json` files directly.
+
+使用原来的浏览器和用户配置打开 CAD Lab，可读取此前自动保存的作品。应用会保留原有副本，另存新的修改。新工程文件以 `.cadlab.json` 结尾，旧的 `.linelab.json` 文件仍可直接打开。
+
+The production build, 11 unit tests and six browser tests passed, including reopening a saved drawing and exporting under the new name. The v3 drawing limitations below remain.
+
+生产构建、11 项单元测试和 6 项浏览器测试均通过，其中包括恢复已保存的作品和使用新扩展名导出。下文列出的第三版绘图限制仍然存在。
+
+## [v3.0.1](https://github.com/BNTA-IEC/cad-lab/releases/tag/v3.0.1) · BNTA IEC edition / 交叉学科中心版
+
+The BNTA tree appears in the upper-left corner of the drawing workspace and in the browser tab. The image ships with the app and is cached with the interface. The same relative paths work on GitHub Pages and in copies hosted under a different name. The [original v3.0.0 Kimi export](https://github.com/BNTA-IEC/cad-lab/releases/tag/v3.0.0) remains available.
 
 绘图工作区左上角和浏览器标签页均显示校徽。图片随应用一起发布并缓存，在 GitHub Pages 或更名后的副本中均使用相对路径。原始第三版 Kimi 导出文件仍可下载。
 
@@ -10,9 +24,9 @@ The production build, 11 unit tests and five Chrome checks passed locally. The b
 
 本地生产构建、11 项单元测试和 5 项 Chrome 浏览器测试通过。浏览器测试覆盖三种屏幕宽度下的校徽显示、绘图及 SVG 导出。下方列出的第三版绘图问题仍然存在，ESLint 仍报告 9 个错误和 2 个警告。
 
-## [v3.0.0](https://github.com/BNTA-IEC/linelab/releases/tag/v3.0.0) · 2026-12-28
+## [v3.0.0](https://github.com/BNTA-IEC/cad-lab/releases/tag/v3.0.0) · 2026-12-28
 
-[Compare with v1](https://github.com/BNTA-IEC/linelab/compare/v1.0.0...v3.0.0) · [Original import / 原始提交](https://github.com/BNTA-IEC/linelab/commit/04b340e9e96b683138266b587daca4f2d2bac34a)
+[Compare with v1](https://github.com/BNTA-IEC/cad-lab/compare/v1.0.0...v3.0.0) · [Original import / 原始提交](https://github.com/BNTA-IEC/cad-lab/commit/04b340e9e96b683138266b587daca4f2d2bac34a)
 
 The group’s third Kimi export adds rectangles, ellipses, cubic Bézier curves and polylines. You can Shift-select objects, copy and paste, snap to points, pan the canvas and change page dimensions. Choose millimetres, centimetres, inches or pixels for display. New export checks flag some duplicate paths, invalid shapes and objects outside the page.
 
@@ -45,9 +59,9 @@ GitHub 标签沿用导出文件的版本号。原始软件包版本号仍为 `1.
 
 `8c165b47dbdcc1ccc2bf4c805192f28b335611d2c5be29e2e9d1a79f8effb05e`
 
-## [v1.0.0](https://github.com/BNTA-IEC/linelab/releases/tag/v1.0.0) · 2026-12-28
+## [v1.0.0](https://github.com/BNTA-IEC/cad-lab/releases/tag/v1.0.0) · 2026-12-28
 
-First Kimi export for the BNTA IEC Vibe Coding Group. The [source import](https://github.com/BNTA-IEC/linelab/commit/356eb9f5fab193e487dc1f4ee70cc6bddf60544b) preserves all 83 files under `app/`.
+First Kimi export for the BNTA IEC Vibe Coding Group. The [source import](https://github.com/BNTA-IEC/cad-lab/commit/356eb9f5fab193e487dc1f4ee70cc6bddf60544b) preserves all 83 files under `app/`.
 
 小组首个 Kimi 导出版本。原始提交完整保留了 `app/` 下的 83 个文件。
 

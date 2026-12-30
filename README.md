@@ -1,13 +1,13 @@
-# <img src="app/public/bnta-tree.png" alt="BNTA" width="44"> LineLab · 2D CAD for schools / 校园二维设计工具
+# <img src="app/public/bnta-tree.png" alt="BNTA" width="44"> CAD Lab · Design tools for schools / 校园设计工具
 
 **BNTA IEC Vibe Coding Group · Project 01** <br>
 北京市新英才学校交叉学科中心 · Vibe Coding 小组首个项目
 
-LineLab is a free, open-source drawing tool designed with students at BNTA. Draw a line with a ruler, make a circle with a compass, or measure an angle in your browser. Export your design as paths with real dimensions in millimetres.
+CAD Lab is a free, open-source design tool built with BNTA students. The current edition focuses on 2D drawing. We plan to add 3D design in a future version. Draw a line with a ruler, make a circle with a compass, or measure an angle in your browser. Export your design as paths with real dimensions in millimetres.
 
-LineLab 是北京市新英才学校师生共同设计的免费开源绘图工具。在浏览器中，用直尺画线、用圆规画圆、用量角器测量角度，再将图形导出为以毫米为单位的矢量路径。
+CAD Lab 是北京市新英才学校师生共同开发的免费开源设计工具。现阶段以二维绘图为主，未来计划加入三维设计功能。在浏览器中，用直尺画线、用圆规画圆、用量角器测量角度，再将图形导出为以毫米为单位的矢量路径。
 
-[Open LineLab / 开始绘图](https://bnta-iec.github.io/linelab/) · [Download the IEC edition / 下载中心版](https://github.com/BNTA-IEC/linelab/releases/latest) · [Drawing guide / 绘图说明](app/README.md) · [Release notes / 版本记录](CHANGELOG.md) · [Contribute / 参与开发](CONTRIBUTING.md)
+[Open CAD Lab / 开始绘图](https://bnta-iec.github.io/cad-lab/) · [Download the IEC edition / 下载中心版](https://github.com/BNTA-IEC/cad-lab/releases/latest) · [Drawing guide / 绘图说明](app/README.md) · [Release notes / 版本记录](CHANGELOG.md) · [Contribute / 参与开发](CONTRIBUTING.md)
 
 **New in v3 / 第三版新增功能** · Draw rectangles, ellipses, Bézier curves and polylines. Set the page size, change units and check the drawing before export. 新增矩形、椭圆、贝塞尔曲线和折线工具，支持设置页面尺寸、切换单位和导出前检查。
 
@@ -15,7 +15,7 @@ LineLab 是北京市新英才学校师生共同设计的免费开源绘图工具
 >
 > **修改坐标前请只选中一个对象。** 同时选中多个对象再修改 X 或 Y，可能会使它们的形状和位置变得完全相同。如果发生这种情况，请立即撤销。[其他已知问题](CHANGELOG.md)
 
-## How students shaped LineLab / 从学生的手绘经验出发
+## How students shaped CAD Lab / 从学生的手绘经验出发
 
 As BNTA planned its fabrication space, our group wanted students to be able to make a first design without buying a CAD licence or learning a professional interface. At our first design meeting, students walked through how they draw on paper. Which tools help you draw accurately? What happens when you want to change a single line?
 
@@ -27,9 +27,9 @@ Those questions shaped the prototype. Students can undo a stroke, edit a point o
 
 ## Try the first design / 试试第一个设计
 
-<a href="docs/first-keyring.svg"><img align="right" width="320" src="docs/first-keyring.svg" alt="LineLab keyring with a red outline and hole, and a blue mountain and sun / 钥匙扣的红色轮廓和圆孔，以及蓝色的山和太阳"></a>
+<a href="docs/first-keyring.svg"><img align="right" width="320" src="docs/first-keyring.svg" alt="CAD Lab keyring with a red outline and hole, and a blue mountain and sun / 钥匙扣的红色轮廓和圆孔，以及蓝色的山和太阳"></a>
 
-LineLab opens with **My first keyring** on the first visit. Its red outline and hole sit on the **Cut paths** layer. The blue mountain and sun sit on **Engrave**. Hide the engraving. Which shapes would you expect to see in the exported file?
+CAD Lab opens with **My first keyring** on the first visit. Its red outline and hole sit on the **Cut paths** layer. The blue mountain and sun sit on **Engrave**. Hide the engraving. Which shapes would you expect to see in the exported file?
 
 首次打开时，画布会显示 **My first keyring**。红色轮廓和圆孔在切割图层，蓝色的山和太阳在雕刻图层。隐藏雕刻图层后，你猜导出的文件里还会有哪些图形？
 
@@ -47,7 +47,7 @@ Students describe a drawing task and who it is for. We turn those ideas into pro
 
 同学们先描述谁要用这个工具、想画什么，再把想法写成提示词，交给 Kimi 生成原型。试用时遇到的困难，会成为下一轮修改的依据。GitHub 保存各个版本，方便其他班级尝试相同的任务并比较结果。
 
-[Share feedback / 提交反馈](https://github.com/BNTA-IEC/linelab/issues/new) · Tell us what you tried, what you expected and what happened. Leave out names and personal details. 请说明操作步骤、预期结果和实际情况，勿填写姓名或个人信息。
+[Share feedback / 提交反馈](https://github.com/BNTA-IEC/cad-lab/issues/new) · Tell us what you tried, what you expected and what happened. Leave out names and personal details. 请说明操作步骤、预期结果和实际情况，勿填写姓名或个人信息。
 
 ## Run locally / 本地运行
 
@@ -61,16 +61,16 @@ npm ci
 npm run dev
 ```
 
-The app saves drawings in the current browser. Export a `.linelab.json` file before moving to a different computer. Keep student drawings out of this repository.
+The app saves drawings in the current browser. Export a `.cadlab.json` file before moving to a different computer. Older `.linelab.json` files still open. Keep student drawings out of this repository.
 
-作品保存在当前浏览器中。换电脑前请导出 `.linelab.json` 文件。请勿将学生作品提交到此仓库。
+作品保存在当前浏览器中。换电脑前请导出 `.cadlab.json` 文件。以前保存的 `.linelab.json` 文件仍可打开。请勿将学生作品提交到此仓库。
 
 ## Hosting a copy / 部署副本
 
-Keep `app/public/bnta-tree.png` with the app. A production build includes the logo in `app/dist/` and caches it for repeat visits. The Pages workflow builds from `main`. For a fork, enable GitHub Actions and select GitHub Actions as the Pages source, then run **Publish LineLab**. You can also serve the contents of `app/dist/` on another static host.
+Keep `app/public/bnta-tree.png` with the app. A production build includes the logo in `app/dist/` and caches it for repeat visits. The Pages workflow builds from `main`. For a fork, enable GitHub Actions and select GitHub Actions as the Pages source, then run **Publish CAD Lab**. You can also serve the contents of `app/dist/` on another static host.
 
-请保留 `app/public/bnta-tree.png`。构建时校徽会复制到 `app/dist/` 并加入缓存。若使用派生仓库，请启用 GitHub Actions，将 Pages 发布源设为 GitHub Actions，再运行 **Publish LineLab**。也可将 `app/dist/` 中的内容部署到其他静态网站。
+请保留 `app/public/bnta-tree.png`。构建时校徽会复制到 `app/dist/` 并加入缓存。若使用派生仓库，请启用 GitHub Actions，将 Pages 发布源设为 GitHub Actions，再运行 **Publish CAD Lab**。也可将 `app/dist/` 中的内容部署到其他静态网站。
 
 ## Credit / 署名
 
-LineLab contributors · BNTA Interdisciplinary Education Center, 北京市新英才学校 · Vibe Coding Group. Developed with Kimi. [MIT license / MIT 许可证](LICENSE).
+CAD Lab contributors · BNTA Interdisciplinary Education Center, 北京市新英才学校 · Vibe Coding Group. Developed with Kimi. [MIT license / MIT 许可证](LICENSE).
